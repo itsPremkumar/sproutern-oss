@@ -6,6 +6,12 @@
  * or the free .us.kg domain) — not a hardcoded sproutern.dpdns.org. Hardcoding
  * the domain breaks indexing on any other host, which kills organic
  * traffic and therefore ad/affiliate revenue.
+ *
+ * @example
+ * ```ts
+ * import { SITE_URL } from '@/lib/site-config';
+ * const metadataBase = new URL(SITE_URL);
+ * ```
  */
 export const SITE_URL: string = (
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -15,8 +21,12 @@ export const SITE_URL: string = (
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : '') ||
-  (process.env.NEXT_PUBLIC_VERCEL_URL ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}` : '') ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000')
+  (process.env.NEXT_PUBLIC_VERCEL_URL
+    ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}`
+    : '') ||
+  (process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : 'http://localhost:3000')
 ).replace(/\/$/, ''); // strip trailing slash
 
 if (SITE_URL.includes('vercel.app')) {
@@ -30,11 +40,36 @@ if (SITE_URL.includes('vercel.app')) {
   );
 }
 
+/**
+ * @example
+ * ```ts
+ * import { SITE_NAME } from '@/lib/site-config';
+ * const title = `Tools | ${SITE_NAME}`; // 'Tools | Sproutern'
+ * ```
+ */
 export const SITE_NAME = 'Sproutern';
+
+/**
+ * @example
+ * ```ts
+ * import { SITE_TAGLINE } from '@/lib/site-config';
+ * const metadata = { description: SITE_TAGLINE };
+ * ```
+ */
 export const SITE_TAGLINE =
   'AI-powered career platform for students & freshers — free tools, guides, and resources.';
 
-/** Convenience: join a path to the site URL. */
+/**
+ * Join a path to the configured site URL.
+ *
+ * @example
+ * ```ts
+ * import { siteUrl } from '@/lib/site-config';
+ * siteUrl('tools'); // The configured site URL followed by /tools
+ * siteUrl('/tools'); // Same result
+ * siteUrl(); // The configured site URL
+ * ```
+ */
 export function siteUrl(path = ''): string {
   if (!path) return SITE_URL;
   return `${SITE_URL}${path.startsWith('/') ? '' : '/'}${path}`;
